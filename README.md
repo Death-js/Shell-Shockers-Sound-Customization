@@ -13,5 +13,3 @@ Press **Install** in Tampermonkey, then open Shell Shockers.
 - Save your configurations between sessions.
 
 **Requirements:** Tampermonkey with Allow User Scripts enabled.
-
-v1.4.0
