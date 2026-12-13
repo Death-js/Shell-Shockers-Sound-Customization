@@ -2,7 +2,7 @@
 
 Customize every Shell Shockers menu and UI sound individually.
 
-[**Click to Install**](https://raw.githubusercontent.com/YOUR_USERNAME/Shell-Shockers-Sound-Customization/main/Shell-Shockers-Sound-Customization.user.js)
+[**Click to Install**](https://raw.githubusercontent.com/Death-js/Shell-Shockers-Sound-Customization/main/Shell-Shockers-Sound-Customization.user.js)
 
 Press **Install** in Tampermonkey, then open Shell Shockers.
 
