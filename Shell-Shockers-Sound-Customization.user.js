@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Shell Shockers Sound Customization Mod
 // @namespace    local.ss.soundcustom
-// @version      1.4.0
+// @version      1.5.0
 // @description  Default, muted or custom audio for each menu/UI sound and button.
 // @match        *://*.shellshock.io/*
 // @match        *://*.shellshockers.best/*
@@ -279,6 +279,27 @@
     preview = custom ? source(buffers.get(key)) : original(name);
   }
 
+  // Plays what you would hear right now for this row, following mute all and "Same as sound".
+  let playing = [];
+  function playCurrent(key, info) {
+    if (!B) return say('The game audio is not ready yet. Try again in a moment.');
+    B.audioCtx.resume().catch(() => {});
+    [preview, ...playing].forEach(src => { try { if (src) src.stop(); } catch {} });
+    playing = [];
+    if (cfg.muteAll) return say('Mute all is on, so nothing plays.');
+    const own = key[0] === 'b' ? cfg.modes[key] : null;
+    const heard = new Set();
+    for (const name of own ? [info.name] : info.names || [info.name]) {
+      const used = own ? key : 's:' + name;
+      const mode = cfg.modes[used];
+      if (mode === 'muted') continue;
+      if (mode === 'custom' && buffers.has(used)) playing.push(source(buffers.get(used)));
+      else playing.push(original(name));
+      heard.add(name);
+    }
+    say(heard.size ? '' : 'This one is muted, so nothing plays.');
+  }
+
   function row(key, info) {
     const isButton = key[0] === 'b';
     const title = isButton ? `${niceLabel(info.label).replace(/ button$/i, '')} button` : pretty(info.name);
@@ -294,7 +315,8 @@
       else setMode(key, select.value);
     };
     const file = cfg.files[key];
-    const controls = el('div', { className: 'ssc-controls' }, select,
+    const controls = el('div', { className: 'ssc-controls' },
+      button('\u25B6 Play', () => playCurrent(key, info), { className: look('green'), title: 'Hear the current setting' }), select,
       button(file ? 'Replace' : 'Upload', () => choose(key)));
     if (file) controls.append(button('Preview', () => play(key, info.name, true)));
     controls.append(
@@ -511,5 +533,5 @@
   }
   tick();
   setInterval(tick, 500);
-  console.log(`[Sound Customization] 1.4.0 running. Press ${MENU_KEY} in the menu to open it.`);
+  console.log(`[Sound Customization] 1.5.0 running. Press ${MENU_KEY} in the menu to open it.`);
 })();
